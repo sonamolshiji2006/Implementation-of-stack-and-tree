@@ -1,0 +1,200 @@
+1.implement a stack using linked list
+
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node
+{ 
+   int data:
+   struct node*next;
+};
+struct node *head= NULL;
+void push(int val)
+
+   // create new node
+   struct node *newnode = malloc(sizeof(struct node));
+   newNode->data = val;
+
+   // make the new node point to the head node
+   newNode->next=head;
+  
+  //make the new node as head node
+  //so that head will alawayas point the last inserted data
+  head = newNode;
+}
+ void pop()
+{
+
+  //temp is used to free the head node
+ struct node *temp;
+ 
+if (head== NULL)
+    printf("stack is empty\n");
+else
+{
+printf ("poped element = %d\n", head->data);
+ 
+
+//backup the head node
+  temp= head;
+// make the head node point to next node
+// logically removing the node
+ 
+head = head-> next
+// free the poped element memory
+free(temp);
+}
+}
+
+
+//print the linked list
+void print linkedlist(){
+
+     struct node *temp = head;
+
+ // iterate the entire linked list and print the data
+
+while (temp !=NuLL)
+{ 
+     printF("%d->",temp->data);
+     temp = temp->next;
+}
+printf("NULL\n");
+}
+ int main (){
+     push(10);
+     push(20);
+     push(30);
+     printf("linked list \n");
+     printList();
+     pop();
+     printf(after the pop, the new  linked list\n");
+     printList();
+     pop();
+     printf("After the pop the nwe linked list\n");
+     printList();
+     return0;
+}
+
+
+
+2.create and implement a binary search tree
+
+
+
+
+# include <stdio.h>
+# include <conio.h>
+ {
+
+    int data
+    struct btree *left;
+    struct btree * right;
+};
+ struct btree *root, * temp;
+void create(){
+     temp = (struct btree *)malloc(sizeof(struct btree)):
+     int n;
+     scanf("%d", &n);
+     temp _> data =n;
+     temp->right = temp->left = NULL;
+}
+
+
+void insert(struct btree *t)
+ {
+
+    if(t->data < temp-> data && t-> right!= NULL){
+         insrt(t-> right);
+}
+     else if (t->data < temp -> data && t-> right == NULL {
+          t->right=temp;
+}
+else if (t->data> temp_>data &&t->left!Null){
+          insert (t->left);
+
+
+}
+else if (t-> data -> > temp-> data && t-> left == NULL){
+         t-> left = temp;
+}
+}
+  
+
+void inorder (stuct btree*t)
+ {
+   if (root ==NULL){
+         print("no element");
+         return;
+    }
+
+    if(T->left!+NULL)
+   {
+     inorder(t->left);
+    } 
+
+    print("%d" , t-> data);
+
+    if(t-> right !==Null)
+   { 
+     inorder(t->right);
+    }
+}
+
+
+void preorder(struct btree *t)
+{ 
+      if(root == NUll)
+    
+{
+    print("%d ", t->data):
+   if(t->left!=NULL(
+          preorder (t->left);
+if(t->right != NULL)
+      preorder(t->right);
+}
+
+void postorder (struct btree *t)
+{
+if(rott ==NULL)
+{
+ print ("No element");
+} 
+if (t-> left!= NULL)
+ postorder(t->left);
+if (t->right!=NULL)
+
+ postorder(t->right);
+ print ("%d",t-> data);
+}
+
+
+int mian()
+{   
+   int n ;
+   scanf("5d",&n):;
+   rott =0;
+    for (int i=0;i<n;i++)
+{          
+        create ();
+        if (root == NULL)
+              root = temp;
+           else 
+               insert(root);
+}
+inoreder(root);
+printf("/n");
+preorder(root);
+printf("/n");
+postorder(root);
+} 
+
+
+
+//output
+5
+5 8 9 4 6
+
+4 5 6 8 9
+5 4 8 6 9
+4 6 9 8 5
